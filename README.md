@@ -110,13 +110,13 @@ Buka:
 
 ## Endpoint API
 
-  Method   Endpoint              Deskripsi
-  -------- --------------------- -------------------
-  GET      /api/products/        List + Pagination
-  POST     /api/products/        Create Product
-  GET      /api/products/{id}/   Detail
-  PUT      /api/products/{id}/   Update
-  DELETE   /api/products/{id}/   Delete
+ | Method  | Endpoint             | Deskripsi          |
+ | --------| ---------------------| -------------------|
+ | GET     | /api/products/       | List + Pagination  |
+ | POST    | /api/products/       | Create Product     |
+ | GET     | /api/products/{id}/  | Detail             |
+ | PUT     | /api/products/{id}/  | Update             |
+ | DELETE  | /api/products/{id}/  | Delete             |
 
 Pagination:
 
@@ -128,24 +128,24 @@ Pagination:
 
 Gunakan `form-data`:
 
-  Field      Tipe
-  ---------- ---------
-  image      jpg/png
-  document   pdf
+ | Field     | Tipe      |
+ | ----------| --------- |
+ | image     | jpg/png   |
+ | document  | pdf       |
 
 ------------------------------------------------------------------------
 
 ## Keamanan
 
-  Serangan           Proteksi
-  ------------------ -----------------------------
-  SQL Injection      Django ORM
-  XSS                bleach.clean()
-  RCE Upload         Validasi MIME python-magic
-  Webshell Rename    Cek header file
-  LFI                MEDIA terisolasi
-  Clickjacking       X_FRAME_OPTIONS
-  Content Sniffing   SECURE_CONTENT_TYPE_NOSNIFF
+ | Serangan         |   Proteksi                   |
+ | ---------------- |------------------------------|
+ | SQL Injection    |   Django ORM                 |
+ | XSS              |  bleach.clean()              |
+ | RCE Upload       |  Validasi MIME python-magic  |
+ | Webshell Rename  |  Cek header file             |
+ | LFI              |  MEDIA terisolasi            |
+ | Clickjacking     |  X_FRAME_OPTIONS             |
+ | Content Sniffing |  SECURE_CONTENT_TYPE_NOSNIFF |
 
 ------------------------------------------------------------------------
 
