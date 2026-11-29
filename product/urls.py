@@ -1,7 +1,9 @@
-from django.urls import path
-from .views import ProductListCreateAPIView, ProductDetailAPIView
+"""
+Backward-compatible shim.
 
-urlpatterns = [
-    path('products/', ProductListCreateAPIView.as_view()),
-    path('products/<int:pk>/', ProductDetailAPIView.as_view()),
-]
+Routes are now defined in the MVC route layer (`product/routes/`).
+This module re-exports them so ``include('product.urls')`` keeps working.
+"""
+from .routes.product_routes import urlpatterns
+
+__all__ = ["urlpatterns"]
