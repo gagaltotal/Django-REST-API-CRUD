@@ -36,7 +36,9 @@ WSGI_APPLICATION = 'core.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',
+        # Custom backend: works on MySQL 8.0 as well as 8.4+.
+        # (Django's built-in one requires 8.4+.) See core/db_backends/mysql.
+        'ENGINE': 'core.db_backends.mysql',
         'NAME': os.getenv("DB_NAME"),
         'USER': os.getenv("DB_USER"),
         'PASSWORD': os.getenv("DB_PASSWORD"),

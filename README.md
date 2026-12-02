@@ -46,6 +46,8 @@ Menambah resource baru cukup membuat subclass yang mendeklarasikan
     ├── core/
     │   ├── settings.py           # Konfigurasi utama (.env)
     │   ├── settings_test.py      # Settings khusus test (SQLite in-memory)
+    │   ├── db_backends/          # Backend MySQL kustom (8.0 & 8.4+)
+    │   │   └── mysql/base.py
     │   ├── urls.py
     │   └── ...
     ├── product/
@@ -130,9 +132,12 @@ python -c "from django.core.management.utils import get_random_secret_key; print
 CREATE DATABASE product_db;
 ```
 
-> **Django 6.1** mensyaratkan **MySQL 8.4+**. Jika MySQL lokal masih 8.0.x,
-> jalankan server dengan database yang sesuai, atau jalankan unit test memakai
-> SQLite (lihat bagian *Menjalankan Unit Test*).
+> **Mendukung MySQL 8.0 & 8.4+.** Django 6.x sebenarnya hanya mendukung
+> MySQL 8.4+, sehingga pada MySQL 8.0 memunculkan error
+> `NotSupportedError: MySQL 8.4 or later is required`. Project ini memakai
+> backend kustom `core.db_backends.mysql` yang menurunkan batas minimum ke
+> **8.0**, jadi kode yang sama berjalan di MySQL 8.0 maupun 8.4+
+> (tidak ada perubahan schema/perilaku — fitur lain tetap sama).
 
 ------------------------------------------------------------------------
 
